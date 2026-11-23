@@ -3652,3 +3652,24 @@ html[data-theme="dark"] .app-main .variety-detail-profile .vd-val {
 html[data-theme="dark"] .app-main .variety-detail-profile .recharts-polar-angle-axis-tick-value {
   fill: #c0d0c5;
 }
+
+/* Laptop layout: retain desktop navigation and use the 901–1280px viewport efficiently. */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .app-shell:not(.sidebar-collapsed) .sidebar { width: 232px; }
+  .app-shell:not(.sidebar-collapsed) .app-main { margin-left: 232px; }
+  .app-shell.sidebar-collapsed .sidebar { width: 68px; }
+  .app-shell.sidebar-collapsed .app-main { margin-left: 68px; }
+  .app-topbar { min-height: 60px; }
+  .app-main .page-container {
+    max-width: 100%;
+    padding: 26px clamp(20px, 2.4vw, 30px) 48px;
+  }
+  .app-main .page-header:not(.dashboard-hero) {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .app-main .page-header.dashboard-hero {
+    min-height: 196px;
+    padding: 28px clamp(24px, 2.8vw, 34px);
+  }
+}

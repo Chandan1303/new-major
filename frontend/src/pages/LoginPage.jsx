@@ -11,7 +11,9 @@ import { request, storeSessionToken } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 const schema = z.object({
-  email: z.string().trim().email('Enter a valid email address.'),
+  email: z.string().trim()
+    .email('Enter a valid email address.')
+    .refine((email) => /\.[a-zA-Z]{3,}$/.test(email), 'Enter a valid email address with a complete domain.'),
   password: z.string().min(1, 'Enter your password.'),
 });
 
@@ -21,6 +23,8 @@ export default function LoginPage() {
   const { setUser } = useAuth();
   const { register, handleSubmit, formState: { errors, isSubmitting }, setError } = useForm({
     resolver: zodResolver(schema),
+    mode: 'onBlur',
+    reValidateMode: 'onChange',
     defaultValues: { email: '', password: '', rememberMe: true },
   });
 

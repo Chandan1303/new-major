@@ -23,7 +23,7 @@ export default function LoginPage() {
   const { setUser } = useAuth();
   const { register, handleSubmit, formState: { errors, isSubmitting }, setError } = useForm({
     resolver: zodResolver(schema),
-    mode: 'onBlur',
+    mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: { email: '', password: '', rememberMe: true },
   });

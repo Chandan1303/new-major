@@ -18,7 +18,9 @@ const strongPassword = z.string()
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Enter your full name.'),
-  email: z.string().trim().email('Enter a valid email address.'),
+  email: z.string().trim()
+    .email('Enter a valid email address.')
+    .refine((email) => /\.[a-zA-Z]{3,}$/.test(email), 'Enter a valid email address with a complete domain.'),
   password: strongPassword,
   confirmPassword: z.string(),
   terms: z.literal(true, { errorMap: () => ({ message: 'Please accept the Terms and Privacy Policy to continue.' }) }),
@@ -32,6 +34,8 @@ export default function SignupPage() {
   const [userEmail, setUserEmail] = useState('');
   const { register, handleSubmit, watch, formState: { errors, isSubmitting }, setError } = useForm({
     resolver: zodResolver(schema),
+    mode: 'onChange',
+    reValidateMode: 'onChange',
     defaultValues: { name: '', email: '', password: '', confirmPassword: '', terms: false },
   });
 
